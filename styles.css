@@ -1,0 +1,120 @@
+/* Custom Styles for Navidad Page */
+
+/* Fonts */
+.font-christmas {
+    font-family: 'Mountains of Christmas', cursive;
+}
+
+.font-great-vibes {
+    font-family: 'Great Vibes', cursive;
+}
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-out;
+}
+
+/* Snow Animation */
+@keyframes snow {
+    0% { transform: translateY(-100vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    animation: snow 10s linear infinite;
+    pointer-events: none;
+}
+
+.snow:nth-child(odd) {
+    animation-duration: 8s;
+    animation-delay: 2s;
+}
+
+.snow:nth-child(even) {
+    animation-duration: 12s;
+    animation-delay: 4s;
+}
+
+/* Message Cards - Estilo de Estampa Navideña */
+.message-card {
+    background: linear-gradient(135deg, #fefefe, #f8f8f8);
+    border: 3px double #d32f2f;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2), inset 0 0 10px rgba(255,215,0,0.1);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 1rem;
+}
+
+.message-card::before {
+    content: '📮';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+}
+
+.message-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3), inset 0 0 15px rgba(255,215,0,0.2);
+}
+
+/* Countdown Animation */
+#countdown div {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Professional Touches */
+header, section, footer {
+    animation: fadeIn 1s ease-out;
+}
+
+header {
+    animation-delay: 0.2s;
+}
+
+#countdown {
+    animation-delay: 0.4s;
+}
+
+#messageForm {
+    animation-delay: 0.6s;
+}
+
+#messagesWall {
+    animation-delay: 0.8s;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    #countdown {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .message-card {
+        padding: 1rem;
+    }
+}

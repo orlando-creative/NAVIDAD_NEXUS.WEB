@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Web | Navidad 2025</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Google Fonts (Elegantes y Profesionales) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración de Tailwind para Colores Personalizados -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nexus-gold': '#d4af37',
+                        'nexus-dark-gold': '#aa8c2c',
+                        'nexus-red': '#8a1c1c',
+                        'nexus-green': '#1a2f23',
+                    },
+                    fontFamily: {
+                        'cinzel': ['"Cinzel"', 'serif'],
+                        'vibes': ['"Great Vibes"', 'cursive'],
+                        'body': ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo Premium */
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #1a2f23 0%, #0f1c15 100%);
+            color: #f3f4f6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Patrón sutil de fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Efecto Nieve Suave */
+        .snowflake {
+            color: #fff;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 12s, 4s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes snowflakes-fall { 0% { top: -10%; } 100% { top: 100%; } }
+        @keyframes snowflakes-shake { 0% { transform: translateX(0px); } 50% { transform: translateX(60px); } 100% { transform: translateX(0px); } }
+
+        /* Generar copos con distintos tiempos */
+        .snowflake:nth-of-type(1) { left: 1%; animation-delay: 0s, 0s; }
+        .snowflake:nth-of-type(2) { left: 15%; animation-delay: 4s, 1s; }
+        .snowflake:nth-of-type(3) { left: 25%; animation-delay: 2s, 2s; }
+        .snowflake:nth-of-type(4) { left: 40%; animation-delay: 6s, 0.5s; }
+        .snowflake:nth-of-type(5) { left: 55%; animation-delay: 1s, 3s; }
+        .snowflake:nth-of-type(6) { left: 70%; animation-delay: 5s, 1s; }
+        .snowflake:nth-of-type(7) { left: 85%; animation-delay: 3s, 2s; }
+
+        /* Glassmorphism Refinado */
+        .glass-premium {
+            background: rgba(20, 30, 25, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.2); /* Borde dorado sutil */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Animaciones de Entrada */
+        .animate-fade-up {
+            animation: fadeUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.3s; }
+        .delay-300 { animation-delay: 0.5s; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilo de "Estampas/Notas" */
+        .message-stamp {
+            color: #2d3748;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            transform-origin: center;
+        }
+
+        .message-stamp:hover {
+            transform: scale(1.1) rotate(0deg) !important; /* Al hover se endereza y crece */
+            z-index: 50;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Textura de papel sutil en las notas */
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        /* Inputs Elegantes */
+        .input-elegant {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            transition: all 0.3s;
+        }
+        .input-elegant:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            outline: none;
+        }
+
+        /* Botón Dorado */
+        .btn-gold {
+            background: linear-gradient(to right, #d4af37, #aa8c2c);
+            color: #1a2f23;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(to right, #edd583, #c5a438);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Scrollbar Personalizado */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f1c15; }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body>
+
+    <!-- Copos de Nieve -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div><div class="snowflake">❆</div>
+        <div class="snowflake">❄</div><div class="snowflake">❅</div>
+        <div class="snowflake">❆</div><div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full py-10 relative z-10">
+        <div class="container mx-auto px-4 text-center animate-fade-up">
+            <div class="inline-block mb-2 text-nexus-gold text-2xl animate-pulse">
+                <i class="fas fa-star"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-cinzel text-white drop-shadow-2xl mb-2 tracking-wider">
+                Nexus Web
+            </h1>
+            <p class="font-vibes text-3xl md:text-4xl text-nexus-gold opacity-90">
+                Celebra la Magia de la Navidad
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 relative z-10 flex flex-col gap-16">
+        
+        <!-- Sección Contador -->
+        <section class="glass-premium rounded-xl p-8 md:p-12 text-center max-w-5xl mx-auto w-full animate-fade-up delay-100 border-t-4 border-nexus-gold">
+            <h2 class="text-2xl md:text-3xl font-cinzel text-gray-200 mb-10 uppercase tracking-widest border-b border-white/10 pb-4 inline-block">
+                Tiempo Restante
+            </h2>
+            
+            <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+                <!-- Bloques de tiempo -->
+                <div class="group">
+                    <div id="days" class="text-5xl md:text-7xl font-cinzel text-white group-hover:text-nexus-gold transition-colors duration-300">00</div>
+                    <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2">Días</div>
+                </div>
+                <div class="group">
+                    <div id="hours" class="text-5xl md:text-7xl font-cinzel text-white group-hover:text-nexus-gold transition-colors duration-300">00</div>
+                    <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2">Horas</div>
+                </div>
+                <div class="group">
+                    <div id="minutes" class="text-5xl md:text-7xl font-cinzel text-white group-hover:text-nexus-gold transition-colors duration-300">00</div>
+                    <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2">Minutos</div>
+                </div>
+                <div class="group">
+                    <div id="seconds" class="text-5xl md:text-7xl font-cinzel text-nexus-red group-hover:text-red-500 transition-colors duration-300">00</div>
+                    <div class="text-xs uppercase tracking-[0.2em] text-gray-400 mt-2">Segundos</div>
+                </div>
+            </div>
+            
+            <div id="merry-christmas" class="hidden mt-8">
+                <h3 class="text-6xl font-vibes text-nexus-gold animate-bounce">¡Feliz Navidad! 🎄</h3>
+            </div>
+        </section>
+
+        <!-- Sección Formulario -->
+        <section class="max-w-3xl mx-auto w-full animate-fade-up delay-200">
+            <div class="glass-premium rounded-lg p-10 relative overflow-hidden">
+                <!-- Adorno decorativo en CSS -->
+                <div class="absolute top-0 right-0 -mr-10 -mt-10 w-40 h-40 bg-nexus-gold opacity-10 rounded-full blur-3xl"></div>
+                
+                <h2 class="text-3xl font-cinzel text-center mb-8 text-white">
+                    <i class="fas fa-pen-nib text-nexus-gold mr-3"></i>Deja tu Mensaje
+                </h2>
+                
+                <form id="messageForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="col-span-1">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-nexus-gold mb-2">De parte de</label>
+                            <input type="text" id="nameInput" placeholder="Tu nombre..." 
+                                class="input-elegant w-full px-4 py-3 rounded text-sm placeholder-gray-500"
+                                maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-nexus-gold mb-2">Tu deseo</label>
+                        <textarea id="msgInput" rows="3" placeholder="Comparte tus mejores deseos..." 
+                            class="input-elegant w-full px-4 py-3 rounded text-sm placeholder-gray-500"
+                            required maxlength="200"></textarea>
+                        <div class="text-right text-xs text-gray-500 mt-1 font-mono">Máx 200</div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full btn-gold py-4 rounded shadow-lg transform transition active:scale-95 flex justify-center items-center gap-3">
+                        <span>Publicar Mensaje</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Muro de Mensajes (Stamps) -->
+        <section class="w-full animate-fade-up delay-300">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-vibes text-nexus-gold mb-2">El Muro de los Deseos</h2>
+                <p class="text-gray-400 text-sm tracking-widest uppercase">Mensajes de nuestra comunidad</p>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="text-center py-12">
+                <div class="inline-block w-12 h-12 border-4 border-nexus-gold border-t-transparent rounded-full animate-spin"></div>
+                <p class="mt-4 text-sm text-gray-400 font-cinzel">Recuperando deseos...</p>
+            </div>
+
+            <!-- Grid de Estampas -->
+            <div id="messagesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-4 pb-20">
+                <!-- Se llenará con JS -->
+            </div>
+            
+            <div id="emptyState" class="hidden text-center py-16 glass-premium rounded-xl">
+                <i class="fas fa-envelope-open-text text-5xl text-gray-600 mb-4"></i>
+                <p class="text-xl font-cinzel text-gray-300">El muro está vacío. ¡Inaugúralo!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 relative z-10 border-t border-white/5 bg-black/20">
+        <div class="mb-4">
+            <i class="fas fa-holly-berry text-nexus-red text-2xl mx-2"></i>
+            <i class="fas fa-gift text-nexus-gold text-2xl mx-2"></i>
+            <i class="fas fa-candy-cane text-white text-2xl mx-2"></i>
+        </div>
+        <p class="font-cinzel text-gray-400 text-sm">Creado por <span class="text-white font-bold">Nexus Web</span></p>
+        <p class="text-xs mt-2 text-gray-600 font-mono">© 2025 Edición Premium</p>
+    </footer>
+
+    <!-- Notificación Flotante -->
+    <div id="notification" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-nexus-green text-white px-8 py-4 rounded shadow-2xl z-50 transition-all duration-500 opacity-0 translate-y-10 flex items-center gap-3 border border-nexus-gold/30">
+        <i class="fas fa-check-circle text-nexus-gold"></i>
+        <span id="notifText" class="font-cinzel text-sm">Mensaje Enviado</span>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // CONFIGURACIÓN SUPABASE - ¡TUS CLAVES AQUÍ!
+        // ==========================================
+        const SUPABASE_URL = 'https://czlcfsgdjcwveqwhfgkt.supabase.co'; 
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bGNmc2dkamN3dmVxd2hmZ2t0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY2MTU4NDIsImV4cCI6MjA4MjE5MTg0Mn0.MAWKIs6GNt4zjJUVYdRTTeQCsMmIK2XOauJRmGgk37k';
+
+        let supabaseClient;
+        let isSupabaseConfigured = false;
+
+        try {
+            if (SUPABASE_ANON_KEY.length > 20) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                isSupabaseConfigured = true;
+            } else {
+                console.warn("⚠️ Supabase no configurado.");
+            }
+        } catch (e) { console.error(e); }
+
+        // ==========================================
+        // CONTADOR
+        // ==========================================
+        function updateCountdown() {
+            const now = new Date();
+            console.log('Fecha actual:', now);
+            let year = now.getFullYear();
+            let christmasDate = new Date(year, 11, 25);
+            console.log('Fecha Navidad:', christmasDate);
+
+            if (now.getMonth() === 11 && now.getDate() > 25) {
+                christmasDate.setFullYear(year + 1);
+            }
+
+            const diff = christmasDate - now;
+            console.log('Diferencia ms:', diff);
+
+            if (diff <= 0) {
+                document.getElementById('countdown').classList.add('hidden');
+                document.getElementById('merry-christmas').classList.remove('hidden');
+                return;
+            }
+
+            const d = Math.floor(diff / 1000 / 60 / 60 / 24);
+            const h = Math.floor(diff / 1000 / 60 / 60) % 24;
+            const m = Math.floor(diff / 1000 / 60) % 60;
+            const s = Math.floor(diff / 1000) % 60;
+
+            console.log('Días:', d, 'Horas:', h, 'Minutos:', m, 'Segundos:', s);
+
+            document.getElementById('days').textContent = d < 10 ? '0' + d : d;
+            document.getElementById('hours').textContent = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').textContent = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').textContent = s < 10 ? '0' + s : s;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ==========================================
+        // SISTEMA DE MENSAJES (ESTILO STAMPS)
+        // ==========================================
+        const form = document.getElementById('messageForm');
+        const grid = document.getElementById('messagesGrid');
+        const loader = document.getElementById('loader');
+        const emptyState = document.getElementById('emptyState');
+
+        function showNotification(msg, isError = false) {
+            const el = document.getElementById("notification");
+            const textEl = document.getElementById("notifText");
+            const icon = el.querySelector('i');
+            
+            textEl.innerText = msg;
+            el.style.backgroundColor = isError ? "#450a0a" : "#064e3b"; // Rojo oscuro / Verde oscuro
+            icon.className = isError ? "fas fa-exclamation-circle text-red-400" : "fas fa-check-circle text-nexus-gold";
+            
+            el.classList.remove('translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                el.classList.add('translate-y-10', 'opacity-0');
+            }, 3000);
+        }
+
+        function createMessageCard(data) {
+            const div = document.createElement('div');
+            
+            // ALEATORIEDAD VISUAL
+            // 1. Rotación aleatoria entre -6deg y 6deg para efecto "chueco"
+            const randomRotation = (Math.random() * 12) - 6; 
+            
+            // 2. Colores de papel variados (blanco hueso, crema, rosa pálido)
+            const paperColors = ['bg-[#fdf6e3]', 'bg-[#fffaf0]', 'bg-[#fff0f5]', 'bg-[#f0fff4]'];
+            const randomColor = paperColors[Math.floor(Math.random() * paperColors.length)];
+            
+            // 3. Posición de la "chincheta" o cinta
+            const pinType = Math.random() > 0.5 ? 'pin' : 'tape';
+
+            div.className = `message-stamp ${randomColor} paper-texture p-6 shadow-lg rounded-sm relative flex flex-col justify-between min-h-[180px]`;
+            div.style.transform = `rotate(${randomRotation}deg)`;
+
+            // Elemento decorativo superior (Cinta o Chincheta)
+            let decorHTML = '';
+            if (pinType === 'pin') {
+                decorHTML = `<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-red-600 shadow-md border border-red-800 z-20"></div>`;
+            } else {
+                decorHTML = `<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-400/80 rotate-2 opacity-90 shadow-sm z-20"></div>`;
+            }
+
+            const date = new Date(data.created_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+
+            div.innerHTML = `
+                ${decorHTML}
+                <div class="mt-4 relative z-10">
+                    <p class="font-body text-lg text-gray-800 leading-relaxed mb-4">
+                        "${escapeHtml(data.mensaje)}"
+                    </p>
+                </div>
+                <div class="border-t border-gray-300/50 pt-2 flex justify-between items-end mt-auto">
+                    <span class="font-cinzel text-xs font-bold text-nexus-red uppercase tracking-wider truncate max-w-[120px]">
+                        ${escapeHtml(data.nombre || 'Anónimo')}
+                    </span>
+                    <span class="text-[10px] text-gray-500 font-mono tracking-widest">${date}</span>
+                </div>
+            `;
+            return div;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return text;
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        async function loadMessages() {
+            if (!isSupabaseConfigured) {
+                loader.innerHTML = `<p class="text-nexus-gold bg-black/50 p-2 rounded inline-block">⚠️ Configura Supabase en el código.</p>`;
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('mensajes_navidad')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(50);
+
+                loader.classList.add('hidden');
+
+                if (error) throw error;
+
+                grid.innerHTML = '';
+                
+                if (data.length === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    data.forEach(msg => {
+                        grid.appendChild(createMessageCard(msg));
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                loader.innerHTML = `<p class="text-red-400">Error de conexión.</p>`;
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!isSupabaseConfigured) {
+                showNotification("Error: Base de datos no configurada", true);
+                return;
+            }
+
+            const btn = form.querySelector('button');
+            const originalBtnContent = btn.innerHTML;
+            const nombre = document.getElementById('nameInput').value.trim();
+            const mensaje = document.getElementById('msgInput').value.trim();
+
+            if (!mensaje) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-snowflake fa-spin"></i> Enviando...';
+
+            try {
+                const { error } = await supabaseClient
+                    .from('mensajes_navidad')
+                    .insert([{ nombre: nombre || 'Anónimo', mensaje: mensaje }]);
+
+                if (error) throw error;
+
+                showNotification("¡Deseo Publicado! 🎁");
+                form.reset();
+                loadMessages();
+
+            } catch (err) {
+                console.error(err);
+                showNotification("Error al enviar.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnContent;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', loadMessages);
+    </script>
+
+    <!-- Script externo -->
+    <script src="script.js"></script>
+</body>
+</html>
